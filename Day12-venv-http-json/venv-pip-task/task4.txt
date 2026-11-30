@@ -1,0 +1,10 @@
+Task: Install colorama and request Library
+
+command:
+pip install colorama==0.4.6
+pip install requests==2.28.1
+
+
+(test_env) PS C:\Users\ACER\OneDrive\Documents\Python-Intership-BB7-2026> pip install colorama==0.4.6
+(test_env) PS C:\Users\ACER\OneDrive\Documents\Python-Intership-BB7-2026> pip install requests==2.28.1
+

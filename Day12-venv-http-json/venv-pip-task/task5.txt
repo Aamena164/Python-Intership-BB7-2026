@@ -1,0 +1,6 @@
+Task:Create file and saves your installed package version
+
+command:
+pip freeze > my_packages.txt
+
+(test_env) PS C:\Users\ACER\OneDrive\Documents\Python-Intership-BB7-2026> pip freeze > my_packages.txt

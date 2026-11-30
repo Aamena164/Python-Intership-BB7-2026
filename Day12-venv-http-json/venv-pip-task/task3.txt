@@ -1,0 +1,7 @@
+Task:Checked Installed PackageS
+
+
+(test_env) PS C:\Users\ACER\OneDrive\Documents\Python-Intership-BB7-2026> pip list           
+Package Version
+------- -------
+pip     26.2.2

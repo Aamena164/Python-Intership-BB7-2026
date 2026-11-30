@@ -1,0 +1,12 @@
+Task1:Deactive  
+
+command:
+deactivate
+
+
+
+(test_env) PS C:\Users\ACER\OneDrive\Documents\Python-Intership-BB7-2026> deactivate
+
+Task2:Delete Environment
+
+Manually delete the test_env folder

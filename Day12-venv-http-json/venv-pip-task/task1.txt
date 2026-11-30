@@ -1,0 +1,1 @@
+PS C:\Users\ACER\OneDrive\Documents\Python-Intership-BB7-2026>python -m venv test_env
