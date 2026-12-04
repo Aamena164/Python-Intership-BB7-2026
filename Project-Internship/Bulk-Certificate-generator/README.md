@@ -15,110 +15,219 @@ The program reads people and certificate details from an Excel workbook, places 
 
 ## 3.Project Overview
 
-The Bulk Certificate Generator is a Python-based project that automatically generates multiple certificates using participant details and a predefined certificate template.
+The **Bulk Certificate Generator** is a Python-based desktop application developed using Tkinter. It automates the process of generating multiple student internship certificates using student information stored in an Excel file and a predefined Word certificate template.
 
-## 4.Main features
+The application validates student details, generates certificates in DOCX format, provides a preview before bulk generation, and maintains a history of generated certificates.
 
-- Select an Excel workbook and a certificate image template.
-- Read configured columns such as name, course, and completion date.
-- Preview one certificate before generating the full batch.
-- Place text at configured positions and save one output per valid row.
-- Report missing data, invalid rows, and output-file errors.
+## 4.Research
 
-## 5.Objectives
+During the research and planning phase, the following areas were studied:
 
-- Automate certificate generation.
-- Reduce manual work and save time.
-- Generate multiple certificates quickly.
-- Maintain consistent certificate formatting.
-- Reduce errors during certificate creation.
+- Studied Python libraries used for automating document generation.
+- Researched how to read and process student records from Excel files.
+- Explored the `python-docx` library for replacing placeholders in Word templates.
+- Studied data validation techniques to identify missing and invalid student information.
+- Researched duplicate detection and certificate history management.
+- Explored Tkinter for developing a user-friendly desktop interface.
+- Studied CSV report generation to track successful, updated, skipped, and failed records.
 
-## 6. Research Work
+## 5.Features
 
-- Studied the manual certificate creation process and its challenges.
-- Researched Python libraries for automated certificate generation.
-- Explored Excel and CSV files for storing participant details.
-- Studied certificate templates and PDF generation techniques.
-- Researched automation methods to save time and reduce errors.
+- Select an Excel file containing student information.
+- Select a predefined Word certificate template.
+- Enter the certificate issue date.
+- Preview a certificate before generating the complete batch.
+- Automatically replace placeholders with student details.
+- Validate missing information and invalid internship dates.
+- Generate multiple certificates in DOCX format.
+- Detect duplicate and updated student records.
+- Maintain certificate generation history.
+- Generate CSV reports containing processing results.
+- Display generation progress through a progress bar.
+- Open the output folder directly from the application.
 
-## 7. Technologies Used
+## 6.Technologies Used
 
-- Python
-- Visual Studio Code (VS Code)
-- Python Virtual Environment (.venv)
-- CSV and Excel Files
-- PDF Generation
+- **Programming Language:** Python
+- **GUI:** Tkinter
+- **Excel Processing:** Pandas, OpenPyXL
+- **Word Document Generation:** python-docx
+- **Report Generation:** CSV
+- **Development Environment:** Visual Studio Code
+- **Version Control:** Git and GitHub
 
-## 8. Python Libraries Used
+## 7.Libraries Used
 
-- Pillow – For image processing and certificate design.
+| Library | Purpose |
+| --- | --- |
+| pandas | Reading and processing Excel data |
+| openpyxl | Excel file support |
+| python-docx | Creating and editing Word certificates |
+| tkinter | Developing the desktop GUI |
+| csv | Generating processing reports |
+| json | Storing certificate history |
+| hashlib | Creating record signatures |
+| pathlib | Managing file paths |
+| datetime | Date formatting and validation |
+| re | Cleaning certificate filenames |
 
-- ReportLab – For generating PDF certificates.
-- Pandas – For reading and managing participant data.
-- OpenPyXL – For working with Excel files.
-
-## 9. Library Installation
-
-Install the required Python libraries using:
-
-```bash
-pip install pillow reportlab pandas openpyxl
-```
-
-## 10. Project Structure
+## Project Structure
 
 ```text
-bulk certificate generator/
+Bulk_Certificate_Generator/
 │
-├── .venv/
-├── data/
+├── input/
+│   └── sample_data.xlsx
+│
 ├── output/
-├── src/
+│   ├── certificates/
+│   ├── preview/
+│   └── reports/
+│
 ├── templates/
+│   └── template1.docx
+│
+├── src/
+│   ├── main.py
+│   ├── gui.py
+│   ├── processor.py
+│   ├── config.py
+│   └── history_manager.py
+│
 ├── tests/
+│   ├── test_processor.py
+│   └── test_generator.py
 │
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## 11. Description of Folders
+## Installation
 
-- .venv – Stores the Python virtual environment.
-- data – Stores participant information.
-- output – Stores generated certificates.
-- src – Contains Python source code.
-- templates – Stores certificate templates.
-- tests – Contains testing files.
+Clone the repository:
 
-## 12. How to Run the Project
+```bash
+git clone Python-Intership-BB7-2026
+```
 
-1. Open the project folder in VS Code.
-2. Activate the virtual environment.
-3. Install the required libraries.
-4. Add participant details.
-5. Run the Python application.
-6. Check the generated certificates in the output folder.
+Navigate to the project folder:
 
-## 13.Expected Outcome
+```bash
+cd Bulk_Certificate_Generator
+```
 
-A Python application that automatically generates multiple certificates using participant data and a predefined template.
+Create a virtual environment:
 
-## 14. Conclusion
+```bash
+python -m venv .venv
+```
 
-This project aims to simplify certificate generation through Python automation. It reduces manual effort, saves time, and provides an efficient way to generate certificates in bulk.
+Activate the virtual environment on Windows:
 
-## 15.Project Flowchart
+```bash
+.venv\Scripts\activate
+```
+
+Install the required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Excel File Format
+
+The Excel file must contain the following columns:
+
+| Column Name | Description |
+| --- | --- |
+| Student_Name | Student's full name |
+| Father_Name | Father's name |
+| Grade | Student's grade or course |
+| Starting_Date | Internship starting date |
+| Ending_Date | Internship ending date |
+
+Dates should be entered in a valid date format.
+
+## How to Run
+
+Run the following command from the project folder:
+
+```bash
+python src/gui.py
+```
+
+## Application Workflow
+
+- Select the Excel file.
+- Select the Word certificate template.
+- Enter the issued date in DD/MM/YYYY format.
+- Click **Preview Certificate** to check the certificate.
+- Click **Generate Certificates** to process all student records.
+- Generated certificates are saved in the certificates folder.
+- Processing reports are saved in the reports folder.
+
+## Flowchart
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Open Bulk Certificate Generator]
-    B --> C[Load Participant Data]
-    C --> D[Read Excel or CSV File]
-    D --> E[Load Certificate Template]
-    E --> F[Process Participant Details]
-    F --> G[Generate Certificate]
-    G --> H[Save Certificate as PDF]
-    H --> I{More Participants?}
-    I -->|Yes| F
-    I -->|No| J[Save All Certificates in Output Folder]
-    J --> K([End])
+    A([Start]) --> B[Open Tkinter Application]
+    B --> C[Select Excel File]
+    C --> D[Select Word Template]
+    D --> E[Enter Issued Date]
+    E --> F[Preview Certificate]
+    F --> G{Preview Correct?}
+    G -->|No| D
+    G -->|Yes| H[Generate Certificates]
+    H --> I[Read Excel Records]
+    I --> J[Validate Student Data]
+    J --> K{Data Valid?}
+    K -->|No| L[Record Validation Error]
+    K -->|Yes| M[Check Certificate History]
+    M --> N{Record Already Exists?}
+    N -->|Yes| O{Details Changed?}
+    O -->|No| P[Skip Record]
+    O -->|Yes| Q[Update Certificate]
+    N -->|No| R[Generate New Certificate]
+    L --> S[Process Next Student]
+    P --> S
+    Q --> S
+    R --> S
+    S --> T{More Records?}
+    T -->|Yes| I
+    T -->|No| U[Generate CSV Report]
+    U --> V[Save Certificate History]
+    V --> W([End])
+```
+
+## Output
+
+The application generates:
+
+- Individual student certificates in DOCX format.
+- A certificate preview in the preview folder.
+- CSV reports containing generation status and error details.
+- JSON history records for tracking previously generated certificates.
+
+## Validation and Testing
+
+The application checks:
+
+- Missing student names and father's names.
+- Missing grades.
+- Missing internship dates.
+- Invalid date formats.
+- Starting dates later than ending dates.
+- Duplicate student records.
+- Updated student information.
+
+## Future Enhancements
+
+- Export certificates to PDF format.
+- Add more certificate templates.
+- Improve the graphical user interface.
+- Add advanced certificate customization options.
+
+## Conclusion
+
+The Bulk Certificate Generator reduces manual work and saves time by automating the process of creating multiple student internship certificates. It provides data validation, certificate preview, history tracking, and processing reports through a simple desktop application.
