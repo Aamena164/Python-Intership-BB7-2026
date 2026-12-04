@@ -5,6 +5,7 @@
 - Student: Aamenaben Altafbhai Vohra
 - SPU ID: 2024008415
 - Project type: Python automation
+
 - Internship: Python Development Internship
 - Project Name: Bulk Certificate Generator
 - Domain: Python Programming
