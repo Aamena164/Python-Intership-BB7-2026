@@ -1,5 +1,26 @@
+
+# Virtual environment
 .venv/
+venv/
+
+# Python cache files
 __pycache__/
+*.py[cod]
+
+# IDE settings
+.vscode/
+
+# Generated certificates
+output/certificates/
+
+# Generated previews
+output/preview/
+
+# Generated reports and history
+output/reports/
+
+# Temporary files
+*.tmp
+~$*.docx
+~$*.xlsx
 requirements.txt
-output/
-*.pdf

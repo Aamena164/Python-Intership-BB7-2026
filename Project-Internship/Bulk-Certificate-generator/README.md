@@ -5,7 +5,6 @@
 - Student: Aamenaben Altafbhai Vohra
 - SPU ID: 2024008415
 - Project type: Python automation
-
 - Internship: Python Development Internship
 - Project Name: Bulk Certificate Generator
 - Domain: Python Programming
@@ -72,7 +71,7 @@ During the research and planning phase, the following areas were studied:
 | datetime | Date formatting and validation |
 | re | Cleaning certificate filenames |
 
-## Project Structure
+## 8.Project Structure
 
 ```text
 Bulk_Certificate_Generator/
@@ -104,7 +103,7 @@ Bulk_Certificate_Generator/
 └── .gitignore
 ```
 
-## Installation
+## 9.Installation
 
 Clone the repository:
 
@@ -136,7 +135,7 @@ Install the required libraries:
 pip install -r requirements.txt
 ```
 
-## Excel File Format
+## 10.Excel File Format
 
 The Excel file must contain the following columns:
 
@@ -150,7 +149,7 @@ The Excel file must contain the following columns:
 
 Dates should be entered in a valid date format.
 
-## How to Run
+## 11.How to Run
 
 Run the following command from the project folder:
 
@@ -158,7 +157,7 @@ Run the following command from the project folder:
 python src/gui.py
 ```
 
-## Application Workflow
+## 12.Application Workflow
 
 - Select the Excel file.
 - Select the Word certificate template.
@@ -168,7 +167,7 @@ python src/gui.py
 - Generated certificates are saved in the certificates folder.
 - Processing reports are saved in the reports folder.
 
-## Flowchart
+## 13.Flowchart
 
 ```mermaid
 flowchart TD
@@ -201,7 +200,7 @@ flowchart TD
     V --> W([End])
 ```
 
-## Output
+## 14.Output
 
 The application generates:
 
@@ -210,7 +209,7 @@ The application generates:
 - CSV reports containing generation status and error details.
 - JSON history records for tracking previously generated certificates.
 
-## Validation and Testing
+## 15.Validation and Testing
 
 The application checks:
 
@@ -222,13 +221,13 @@ The application checks:
 - Duplicate student records.
 - Updated student information.
 
-## Future Enhancements
+## 16.Future Enhancements
 
 - Export certificates to PDF format.
 - Add more certificate templates.
 - Improve the graphical user interface.
 - Add advanced certificate customization options.
 
-## Conclusion
+## 17.Conclusion
 
 The Bulk Certificate Generator reduces manual work and saves time by automating the process of creating multiple student internship certificates. It provides data validation, certificate preview, history tracking, and processing reports through a simple desktop application.
