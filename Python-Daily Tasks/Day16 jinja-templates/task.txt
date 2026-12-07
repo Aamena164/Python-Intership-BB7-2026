@@ -1,0 +1,8 @@
+1.Why do we use HTML templates instead of returning raw HTML strings inside Python functions?
+
+If we write full HTML inside Python with return "<h1>...", the code becomes messy, hard to read and hard to change. 
+Templates keep HTML in a separate .html file, so Python only handles logic/data and HTML only handles design — clean, reusable and easy to maintain.
+
+2.What is the difference between {{ variable }} and {% statement %} in Jinja2?
+{{ variable }} is used to display / print a value on the page, like {{ name }} shows the name.
+ {% statement %} is used to do logic, like if, for, etc., it doesn't print directly, it controls what should be shown, like {% if age >= 18 %}.
