@@ -168,7 +168,7 @@ The CSV file is imported through the Bulk Certificate Generator.
 ### Clone the Repository
 
 ```bash
-git clone Python-Intership-BB7-2026 
+git clone https://github.com/Aamena164/Python-Intership-BB7-2026.git
 ```
 
 ### Open the Project Folder
