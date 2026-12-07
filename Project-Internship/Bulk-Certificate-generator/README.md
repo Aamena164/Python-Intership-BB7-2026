@@ -1,25 +1,25 @@
 # Bulk Certificate Generator
 
-## 1.Student and project
+## 1. Student and Project
 
-- Student: Aamenaben Altafbhai Vohra
-- SPU ID: 2024008415
-- Project type: Python automation
-- Internship: Python Development Internship
-- Project Name: Bulk Certificate Generator
-- Domain: Python Programming
+- **Student:** Aamenaben Altafbhai Vohra
+- **SPU ID:** 2024008415
+- **Project Type:** Python Automation
+- **Internship:** Python Development Internship
+- **Project Name:** Bulk Certificate Generator
+- **Domain:** Python Programming
 
-## 2.Project purpose
+## 2. Project Purpose
 
-The program reads people and certificate details from an Excel workbook, places each person's information on a certificate template, and saves one personalized certificate per valid row. It should validate the workbook before generating files and report rows that could not be completed.
+The program reads people and certificate details from an Excel workbook, places each person's information on a certificate template, and saves one personalized certificate per valid row. It validates the workbook before generating files and reports rows that could not be completed.
 
-## 3.Project Overview
+## 3. Project Overview
 
 The **Bulk Certificate Generator** is a Python-based desktop application developed using Tkinter. It automates the process of generating multiple student internship certificates using student information stored in an Excel file and a predefined Word certificate template.
 
 The application validates student details, generates certificates in DOCX format, provides a preview before bulk generation, and maintains a history of generated certificates.
 
-## 4.Research
+## 4. Research
 
 During the research and planning phase, the following areas were studied:
 
@@ -31,7 +31,7 @@ During the research and planning phase, the following areas were studied:
 - Explored Tkinter for developing a user-friendly desktop interface.
 - Studied CSV report generation to track successful, updated, skipped, and failed records.
 
-## 5.Features
+## 5. Features
 
 - Select an Excel file containing student information.
 - Select a predefined Word certificate template.
@@ -46,7 +46,7 @@ During the research and planning phase, the following areas were studied:
 - Display generation progress through a progress bar.
 - Open the output folder directly from the application.
 
-## 6.Technologies Used
+## 6. Technologies Used
 
 - **Programming Language:** Python
 - **GUI:** Tkinter
@@ -56,7 +56,7 @@ During the research and planning phase, the following areas were studied:
 - **Development Environment:** Visual Studio Code
 - **Version Control:** Git and GitHub
 
-## 7.Libraries Used
+## 7. Libraries Used
 
 | Library | Purpose |
 | --- | --- |
@@ -71,7 +71,7 @@ During the research and planning phase, the following areas were studied:
 | datetime | Date formatting and validation |
 | re | Cleaning certificate filenames |
 
-## 8.Project Structure
+## 8. Project Structure
 
 ```text
 Bulk_Certificate_Generator/
@@ -86,6 +86,12 @@ Bulk_Certificate_Generator/
 │
 ├── templates/
 │   └── template1.docx
+│
+├── Screenshots/
+│   ├── Word_template.png
+│   ├── Certificate_Preview.png
+│   ├── Select_excel_Data.png
+│   └── Issue_Date_Generate_inBulk.png
 │
 ├── src/
 │   ├── main.py
@@ -103,18 +109,18 @@ Bulk_Certificate_Generator/
 └── .gitignore
 ```
 
-## 9.Installation
+## 9. Installation
 
 Clone the repository:
 
 ```bash
-git clone Python-Intership-BB7-2026
+git clone https://github.com/Aamena164/Python-Intership-BB7-2026.git
 ```
 
 Navigate to the project folder:
 
 ```bash
-cd Bulk_Certificate_Generator
+cd Python-Intership-BB7-2026/Project-Internship/Bulk-Certificate-generator
 ```
 
 Create a virtual environment:
@@ -135,7 +141,7 @@ Install the required libraries:
 pip install -r requirements.txt
 ```
 
-## 10.Excel File Format
+## 10. Excel File Format
 
 The Excel file must contain the following columns:
 
@@ -149,7 +155,7 @@ The Excel file must contain the following columns:
 
 Dates should be entered in a valid date format.
 
-## 11.How to Run
+## 11. How to Run
 
 Run the following command from the project folder:
 
@@ -157,17 +163,45 @@ Run the following command from the project folder:
 python src/gui.py
 ```
 
-## 12.Application Workflow
+## 12. Application Workflow
 
-- Select the Excel file.
-- Select the Word certificate template.
-- Enter the issued date in DD/MM/YYYY format.
-- Click **Preview Certificate** to check the certificate.
-- Click **Generate Certificates** to process all student records.
-- Generated certificates are saved in the certificates folder.
-- Processing reports are saved in the reports folder.
+1. Select the Excel file containing student information.
+2. Select the Word certificate template.
+3. Enter the certificate issue date in DD/MM/YYYY format.
+4. Click **Preview Certificate** to check the certificate.
+5. Click **Generate Certificates** to process all student records.
+6. Generated certificates are saved in the certificates folder.
+7. Processing reports are saved in the reports folder.
 
-## 13.Flowchart
+## 13. Screenshots
+
+The following screenshots demonstrate the main features and workflow of the Bulk Certificate Generator application.
+
+### 1. Word Certificate Template
+
+This screenshot shows the Word certificate template used for generating personalized certificates.
+
+![Word Certificate Template](Screenshots/Word_template.png)
+
+### 2. Certificate Preview
+
+This screenshot shows the certificate preview before generating certificates in bulk.
+
+![Certificate Preview](Screenshots/Certificate_Preview.png)
+
+### 3. Select Excel Data
+
+This screenshot shows the Excel file selection process used to import student information.
+
+![Select Excel Data](Screenshots/Select_excel_Data.png)
+
+### 4. Issue Date and Bulk Generation
+
+This screenshot shows the issue date selection and the bulk certificate generation process through the application.
+
+![Issue Date and Generate in Bulk](Screenshots/Issue_Date%20_Generate_InBulk.png)
+
+## 14. Flowchart
 
 ```mermaid
 flowchart TD
@@ -200,7 +234,7 @@ flowchart TD
     V --> W([End])
 ```
 
-## 14.Output
+## 15. Output
 
 The application generates:
 
@@ -209,7 +243,7 @@ The application generates:
 - CSV reports containing generation status and error details.
 - JSON history records for tracking previously generated certificates.
 
-## 15.Validation and Testing
+## 16. Validation and Testing
 
 The application checks:
 
@@ -221,13 +255,13 @@ The application checks:
 - Duplicate student records.
 - Updated student information.
 
-## 16.Future Enhancements
+## 17. Future Enhancements
 
 - Export certificates to PDF format.
 - Add more certificate templates.
 - Improve the graphical user interface.
 - Add advanced certificate customization options.
 
-## 17.Conclusion
+## 18. Conclusion
 
-The Bulk Certificate Generator reduces manual work and saves time by automating the process of creating multiple student internship certificates. It provides data validation, certificate preview, history tracking, and processing reports through a simple desktop application.
+The **Bulk Certificate Generator** reduces manual work and saves time by automating the process of creating multiple student internship certificates.It provides data validation, certificate preview, history tracking, and processing reports through a simple desktop application.
