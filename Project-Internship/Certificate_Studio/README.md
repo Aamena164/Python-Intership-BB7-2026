@@ -130,7 +130,7 @@ Certificate_Studio/
 
 ### Dashboard
 
-![Dashboard](Screenshots/dashboard.png)
+![Dashboard](Screenshots/Dashboard.png)
 
 ### Single-Certificate Generator
 
@@ -168,7 +168,7 @@ The CSV file is imported through the Bulk Certificate Generator.
 ### Clone the Repository
 
 ```bash
-git clone <your-github-repository-link>
+git clone Python-Intership-BB7-2026 
 ```
 
 ### Open the Project Folder
