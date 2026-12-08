@@ -45,12 +45,17 @@ def main(
     if not processor.TEMPLATE_FILE.exists():
         raise FileNotFoundError("Word template not found.")
 
-    data = pd.read_excel(excel_file)
+    # Preserve ID numbers as text, including letters and leading zeros.
+    data = pd.read_excel(
+        excel_file,
+        dtype={"ID_Number": "string"}
+    )
 
+    # Grade is optional because it can be written manually later.
     required_columns = [
+        "ID_Number",
         "Student_Name",
         "Father_Name",
-        "Grade",
         "Starting_Date",
         "Ending_Date"
     ]
@@ -76,7 +81,6 @@ def main(
     failed_count = 0
 
     report_records = []
-
     total_records = len(data)
 
     for index, row in data.iterrows():
@@ -97,7 +101,9 @@ def main(
             )
 
             if validation_errors:
-                raise ValueError("; ".join(validation_errors))
+                raise ValueError(
+                    "; ".join(validation_errors)
+                )
 
             student_key = create_student_key(student_data)
             signature = create_record_signature(student_data)
@@ -106,7 +112,10 @@ def main(
 
             if previous_record:
 
-                old_filename = previous_record.get("filename", "")
+                old_filename = previous_record.get(
+                    "filename", ""
+                )
+
                 old_file = CERTIFICATE_DIR / old_filename
 
                 if (
@@ -168,6 +177,9 @@ def main(
             failed_count += 1
 
         report_records.append({
+            "ID Number": str(
+                student_data.get("ID_Number", "")
+            ),
             "Student Name": student_name,
             "Status": status,
             "Certificate File": filename,
@@ -182,9 +194,14 @@ def main(
         if progress_callback:
             progress_callback(index + 1, total_records)
 
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    REPORT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now().strftime(
+        "%Y%m%d_%H%M%S"
+    )
 
     report_file = REPORT_DIR / (
         f"generation_report_{timestamp}.csv"
@@ -200,6 +217,7 @@ def main(
         writer = csv.DictWriter(
             file,
             fieldnames=[
+                "ID Number",
                 "Student Name",
                 "Status",
                 "Certificate File",

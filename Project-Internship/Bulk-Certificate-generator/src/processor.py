@@ -13,9 +13,22 @@ from config import (
 )
 
 
-# ==========================================
-# DATE FORMATTING
-# ==========================================
+def is_missing(value):
+    """Check whether a value is empty or missing."""
+
+    if value is None:
+        return True
+
+    try:
+        if str(value).strip().lower() in (
+            "", "nan", "nat", "none", "<na>"
+        ):
+            return True
+    except Exception:
+        return True
+
+    return False
+
 
 def format_date(value):
     """Convert dates into DD/MM/YYYY format."""
@@ -42,44 +55,31 @@ def format_date(value):
     raise ValueError(f"Invalid date: {value}")
 
 
-# ==========================================
-# STUDENT DATA VALIDATION
-# ==========================================
-
 def validate_student_data(student_data):
-    """Validate student information and internship dates."""
+    """Validate mandatory student details and internship dates."""
 
+    # Grade is intentionally NOT mandatory.
     required_fields = [
+        "ID_Number",
         "Student_Name",
         "Father_Name",
-        "Grade",
         "Starting_Date",
         "Ending_Date"
     ]
 
     errors = []
 
-    # Check missing information
     for field in required_fields:
-        value = student_data.get(field)
-
-        if value is None or str(value).strip().lower() in (
-            "", "nan", "nat", "none"
-        ):
+        if is_missing(student_data.get(field)):
             errors.append(f"{field} is missing.")
 
-    # Stop if either date is missing
+    # Do not validate dates if one is missing.
     if (
-        student_data.get("Starting_Date") is None
-        or student_data.get("Ending_Date") is None
-        or str(student_data.get("Starting_Date")).strip().lower()
-        in ("", "nan", "nat", "none")
-        or str(student_data.get("Ending_Date")).strip().lower()
-        in ("", "nan", "nat", "none")
+        is_missing(student_data.get("Starting_Date"))
+        or is_missing(student_data.get("Ending_Date"))
     ):
         return errors
 
-    # Validate date formats and date order
     try:
         starting_date = datetime.strptime(
             format_date(student_data["Starting_Date"]),
@@ -105,12 +105,8 @@ def validate_student_data(student_data):
     return errors
 
 
-# ==========================================
-# WORD PLACEHOLDER REPLACEMENT
-# ==========================================
-
 def replace_in_paragraph(paragraph, replacements):
-    """Replace placeholders even if Word splits them across runs."""
+    """Replace placeholders even when Word splits them across runs."""
 
     for placeholder, replacement in replacements.items():
 
@@ -190,10 +186,6 @@ def replace_in_paragraph(paragraph, replacements):
                     runs[i].text = ""
 
 
-# ==========================================
-# PROCESS WORD DOCUMENT CONTENT
-# ==========================================
-
 def process_container(container, replacements):
 
     for paragraph in container.paragraphs:
@@ -233,13 +225,22 @@ def replace_document_placeholders(document, replacements):
         )
 
 
-# ==========================================
-# PREPARE CERTIFICATE DATA
-# ==========================================
-
 def prepare_replacements(student_data, issued_date):
+    """Prepare all Word template placeholder values."""
+
+    # Grade is optional.
+    grade = student_data.get("Grade", "")
+
+    if is_missing(grade):
+        grade = "  "
+    else:
+        grade = str(grade).strip()
 
     replacements = {
+        "{{ID_NO}}": str(
+            student_data["ID_Number"]
+        ).strip(),
+
         "{{ISSUED_DATE}}": format_date(issued_date),
 
         "{{STUDENT_NAME}}": str(
@@ -250,9 +251,7 @@ def prepare_replacements(student_data, issued_date):
             student_data["Father_Name"]
         ).strip(),
 
-        "{{GRADE}}": str(
-            student_data["Grade"]
-        ).strip(),
+        "{{GRADE}}": grade,
 
         "{{STARTING_DATE}}": format_date(
             student_data["Starting_Date"]
@@ -263,19 +262,20 @@ def prepare_replacements(student_data, issued_date):
         )
     }
 
+    # Check mandatory replacement values.
+    # Do not check GRADE because it is optional.
     for placeholder, value in replacements.items():
 
-        if not value or value.lower() == "nan":
+        if placeholder == "{{GRADE}}":
+            continue
+
+        if not value:
             raise ValueError(
                 f"Missing information for {placeholder}"
             )
 
     return replacements
 
-
-# ==========================================
-# UNIQUE CERTIFICATE FILENAMES
-# ==========================================
 
 def get_unique_filename(folder, student_name):
 
@@ -305,10 +305,6 @@ def get_unique_filename(folder, student_name):
     return output_path
 
 
-# ==========================================
-# GENERATE CERTIFICATE
-# ==========================================
-
 def generate_certificate(student_data, issued_date):
 
     if not TEMPLATE_FILE.exists():
@@ -331,6 +327,11 @@ def generate_certificate(student_data, issued_date):
         document, replacements
     )
 
+    CERTIFICATE_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
     output_path = get_unique_filename(
         CERTIFICATE_DIR,
         student_data["Student_Name"]
@@ -340,10 +341,6 @@ def generate_certificate(student_data, issued_date):
 
     return output_path
 
-
-# ==========================================
-# GENERATE PREVIEW
-# ==========================================
 
 def generate_preview(student_data, issued_date):
 
@@ -365,6 +362,11 @@ def generate_preview(student_data, issued_date):
 
     replace_document_placeholders(
         document, replacements
+    )
+
+    PREVIEW_DIR.mkdir(
+        parents=True,
+        exist_ok=True
     )
 
     preview_path = (

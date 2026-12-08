@@ -21,6 +21,11 @@ def test_certificate_generation(tmp_path, monkeypatch):
     document = Document()
 
     document.add_paragraph(
+        "{{ID_NO}}"
+    )
+
+
+    document.add_paragraph(
         "{{ISSUED_DATE}}"
     )
 
@@ -63,12 +68,14 @@ def test_certificate_generation(tmp_path, monkeypatch):
     )
 
     student = {
-        "Student_Name": "Aarav Patel",
-        "Father_Name": "Rajesh Patel",
-        "Grade": "A",
-        "Starting_Date": "12 Nov 2026",
-        "Ending_Date": "05 Dec 2026"
+    "ID_Number": "BCA2026001",
+    "Student_Name": "Aarav Patel",
+    "Father_Name": "Rajesh Patel",
+    "Grade": "",
+    "Starting_Date": "12 Nov 2026",
+    "Ending_Date": "05 Dec 2026"
     }
+    
 
     result = processor.generate_certificate(
         student,

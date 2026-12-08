@@ -6,6 +6,7 @@ from pathlib import Path
 import os
 
 import pandas as pd
+
 import processor
 import main as certificate_main
 
@@ -36,9 +37,11 @@ BG = "#F3F6FB"
 
 selected_template = tk.StringVar(value=str(TEMPLATE_FILE))
 selected_excel = tk.StringVar(value=str(EXCEL_FILE))
+
 issued_date = tk.StringVar(
     value=datetime.today().strftime("%d/%m/%Y")
 )
+
 output_folder = tk.StringVar(value=str(CERTIFICATE_DIR))
 
 
@@ -200,6 +203,7 @@ for number, name in [
         fg=GREY,
         font=("Segoe UI", 10, "bold")
     )
+
     label.pack(side="left", expand=True)
     step_labels.append(label)
 
@@ -209,6 +213,7 @@ navigation_progress = ttk.Progressbar(
     value=33,
     length=750
 )
+
 navigation_progress.pack(padx=45, fill="x")
 
 
@@ -217,6 +222,7 @@ navigation_progress.pack(padx=45, fill="x")
 # ==========================================
 
 page_area = tk.Frame(root, bg=BG)
+
 page_area.pack(
     fill="both",
     expand=True,
@@ -233,7 +239,9 @@ def create_card(page):
         style="Card.TFrame",
         padding=20
     )
+
     card.pack(fill="both", expand=True)
+
     return card
 
 
@@ -250,8 +258,10 @@ def show_page(number):
 
         if index + 1 == number:
             label.config(fg=BLUE)
+
         elif index + 1 < number:
             label.config(fg=GREEN)
+
         else:
             label.config(fg=GREY)
 
@@ -292,6 +302,20 @@ def browse_output():
         output_folder.set(path)
 
 
+def load_excel_data():
+
+    path = Path(selected_excel.get().strip())
+
+    if not path.is_file():
+        raise FileNotFoundError("Please select a valid Excel file.")
+
+    # Read ID Number as text to preserve letters and leading zeros.
+    return pd.read_excel(
+        path,
+        dtype={"ID_Number": "string"}
+    )
+
+
 def validate_template():
 
     path = Path(selected_template.get().strip())
@@ -301,6 +325,7 @@ def validate_template():
             "Template Error",
             "Please select a valid Word template."
         )
+
         return False
 
     return True
@@ -315,15 +340,17 @@ def validate_excel():
             "Excel Error",
             "Please select a valid Excel file."
         )
+
         return False
 
     try:
-        data = pd.read_excel(path)
+        data = load_excel_data()
 
+        # Grade is optional.
         required_columns = [
+            "ID_Number",
             "Student_Name",
             "Father_Name",
-            "Grade",
             "Starting_Date",
             "Ending_Date"
         ]
@@ -336,9 +363,10 @@ def validate_excel():
         if missing:
             messagebox.showerror(
                 "Missing Columns",
-                "Missing Excel columns:\n"
+                "Missing required Excel columns:\n\n"
                 + "\n".join(missing)
             )
+
             return False
 
         if data.empty:
@@ -346,10 +374,15 @@ def validate_excel():
                 "Empty Excel File",
                 "No student records found."
             )
+
             return False
 
     except Exception as error:
-        messagebox.showerror("Excel Error", str(error))
+        messagebox.showerror(
+            "Excel Error",
+            str(error)
+        )
+
         return False
 
     return True
@@ -368,7 +401,19 @@ def get_date():
             "Invalid Date",
             "Please enter the date in DD/MM/YYYY format."
         )
+
         return None
+
+
+def display_value(value):
+
+    if pd.isna(value):
+        return ""
+
+    if isinstance(value, (datetime, pd.Timestamp)):
+        return value.strftime("%d/%m/%Y")
+
+    return str(value)
 
 
 # ==========================================
@@ -437,10 +482,10 @@ def preview_certificate():
 
     try:
         processor.TEMPLATE_FILE = Path(
-            selected_template.get()
+            selected_template.get().strip()
         )
 
-        data = pd.read_excel(selected_excel.get())
+        data = load_excel_data()
 
         valid_student = None
 
@@ -448,15 +493,21 @@ def preview_certificate():
 
             student = row.to_dict()
 
-            if not processor.validate_student_data(student):
-                valid_student = student
-                break
+            # validate_student_data returns a list of errors.
+            errors = processor.validate_student_data(student)
+
+            if errors:
+                continue
+
+            valid_student = student
+            break
 
         if valid_student is None:
             messagebox.showerror(
                 "Preview Error",
                 "No valid student record found."
             )
+
             return
 
         preview_path = processor.generate_preview(
@@ -549,16 +600,134 @@ ttk.Button(
 
 ttk.Label(
     card2,
-    text="Required columns: Student_Name, Father_Name, Grade, "
-         "Starting_Date, Ending_Date",
+    text=(
+        "Required: ID_Number, Student_Name, Father_Name, "
+        "Starting_Date, Ending_Date\n"
+        "Grade is optional and can be written manually."
+    ),
     style="Description.TLabel",
     wraplength=650
 ).pack(anchor="w", pady=15)
 
 
-navigation2 = ttk.Frame(card2, style="Card.TFrame")
-navigation2.pack(fill="x", pady=(45, 0))
+def preview_excel_data():
 
+    if not validate_excel():
+        return
+
+    try:
+        data = load_excel_data()
+
+        preview_window = tk.Toplevel(root)
+        preview_window.title("Excel Data Preview")
+        preview_window.geometry("800x420")
+        preview_window.configure(bg=BG)
+
+        ttk.Label(
+            preview_window,
+            text=f"Excel Records: {len(data)}",
+            font=("Segoe UI", 13, "bold")
+        ).pack(anchor="w", padx=15, pady=12)
+
+        columns = [
+            "ID_Number",
+            "Student_Name",
+            "Father_Name",
+            "Grade",
+            "Starting_Date",
+            "Ending_Date"
+        ]
+
+        # Show only columns that exist in the workbook.
+        visible_columns = [
+            column for column in columns
+            if column in data.columns
+        ]
+
+        tree_frame = ttk.Frame(preview_window)
+        tree_frame.pack(
+            fill="both",
+            expand=True,
+            padx=15,
+            pady=(0, 15)
+        )
+
+        tree = ttk.Treeview(
+            tree_frame,
+            columns=visible_columns,
+            show="headings"
+        )
+
+        vertical_scroll = ttk.Scrollbar(
+            tree_frame,
+            orient="vertical",
+            command=tree.yview
+        )
+
+        horizontal_scroll = ttk.Scrollbar(
+            tree_frame,
+            orient="horizontal",
+            command=tree.xview
+        )
+
+        tree.configure(
+            yscrollcommand=vertical_scroll.set,
+            xscrollcommand=horizontal_scroll.set
+        )
+
+        for column in visible_columns:
+            tree.heading(column, text=column)
+
+            tree.column(
+                column,
+                width=125,
+                minwidth=100,
+                anchor="center"
+            )
+
+        for _, row in data.head(100).iterrows():
+
+            values = [
+                display_value(row[column])
+                for column in visible_columns
+            ]
+
+            tree.insert("", "end", values=values)
+
+        tree.grid(row=0, column=0, sticky="nsew")
+        vertical_scroll.grid(row=0, column=1, sticky="ns")
+        horizontal_scroll.grid(row=1, column=0, sticky="ew")
+
+        tree_frame.rowconfigure(0, weight=1)
+        tree_frame.columnconfigure(0, weight=1)
+
+        if len(data) > 100:
+            ttk.Label(
+                preview_window,
+                text="Showing the first 100 records.",
+                foreground=GREY
+            ).pack(anchor="w", padx=15, pady=(0, 10))
+
+    except Exception as error:
+        messagebox.showerror(
+            "Excel Preview Error",
+            str(error)
+        )
+
+
+excel_preview_row = ttk.Frame(card2, style="Card.TFrame")
+excel_preview_row.pack(fill="x", pady=(5, 0))
+
+ttk.Button(
+    excel_preview_row,
+    text="Preview Excel Data",
+    style="Green.TButton",
+    command=preview_excel_data
+).pack(side="left")
+
+
+navigation2 = ttk.Frame(card2, style="Card.TFrame")
+navigation2.pack(fill="x", pady=(35, 0))
 
 ttk.Button(
     navigation2,
@@ -599,8 +768,10 @@ ttk.Label(
 
 ttk.Label(
     card3,
-    text="Confirm the issue date and choose where certificates "
-         "will be saved.",
+    text=(
+        "Confirm the issue date and choose where certificates "
+        "will be saved."
+    ),
     style="Description.TLabel",
     wraplength=650
 ).pack(anchor="w", pady=(5, 22))
@@ -656,6 +827,7 @@ progress_label = ttk.Label(
     text="Ready to generate",
     style="Description.TLabel"
 )
+
 progress_label.pack(anchor="w")
 
 status_label = ttk.Label(
@@ -663,12 +835,14 @@ status_label = ttk.Label(
     text="",
     style="Description.TLabel"
 )
+
 status_label.pack(anchor="w", pady=5)
 
 
 def update_progress(current, total):
 
-    generation_progress["value"] = current / total * 100
+    if total > 0:
+        generation_progress["value"] = current / total * 100
 
     progress_label.config(
         text=f"Processing: {current} of {total} records"
@@ -698,10 +872,10 @@ def generate_certificates():
 
     folder = Path(output_folder.get().strip())
 
-    if not folder.is_dir():
+    if not str(folder).strip():
         messagebox.showerror(
             "Output Folder Error",
-            "Please select an existing output folder."
+            "Please select an output folder."
         )
         return
 
@@ -712,17 +886,23 @@ def generate_certificates():
     status_label.config(text="Please wait...")
 
     try:
-
-        processor.TEMPLATE_FILE = Path(
-            selected_template.get()
+        # Create the output folder if it does not exist.
+        folder.mkdir(
+            parents=True,
+            exist_ok=True
         )
 
+        processor.TEMPLATE_FILE = Path(
+            selected_template.get().strip()
+        )
+
+        # Use the selected output folder throughout generation.
         processor.CERTIFICATE_DIR = folder
         certificate_main.CERTIFICATE_DIR = folder
 
         result = certificate_main.main(
-            excel_file=selected_excel.get(),
-            template_file=selected_template.get(),
+            excel_file=selected_excel.get().strip(),
+            template_file=selected_template.get().strip(),
             issued_date=date_value,
             progress_callback=update_progress,
             status_callback=update_status
