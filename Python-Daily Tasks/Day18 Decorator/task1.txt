@@ -1,0 +1,7 @@
+What problem do decorators solve, and why are they better than editing every function manually?
+
+Decorators solve the problem of adding the same extra work — like logging, checking, timing — to many functions.
+Instead of editing every function and repeating the same code inside each one, we write that extra work once in a decorator and just put @decorator on top of any function we want.
+ 
+ What is the difference between @decorator and writing func = decorator(func)?
+There is no difference in result, both do the exact same thing. @decorator is just a short, clean shortcut for func = decorator(func) — Python does that line automatically for you when it sees @.
