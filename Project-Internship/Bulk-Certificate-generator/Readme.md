@@ -52,23 +52,23 @@ Shows the Word certificate template used for generating certificates.
 
 ![Word Template](Screenshots/Word_template.png)
 
-### 2. Excel File Selection
-
-Shows the Excel student data selection screen.
-
-![Select Excel Data](Screenshots/Select_Excel_Data.png)
-
-### 3. Issue Date and Certificate Generation
-
-Shows the issue date and certificate generation interface.
-
-![Issue Date and Generate Certificates](Screenshots\Select_excel_Data.png)
-
-### 4. Certificate Preview
+### 2. Certificate Preview
 
 Shows the preview of the generated certificate before bulk generation.
 
 ![Certificate Preview](Screenshots/Certificate_Preview.png)
+
+### 3. Excel File Selection
+
+Shows the Excel student data selection screen.
+
+![Select Excel Data](Screenshots\Excel_Data.png)
+
+### 4. Issue Date and Certificate Generation
+
+Shows the issue date and certificate generation interface.
+
+![Issue Date and Generate Certificates](Screenshots\Issue_Date_Generate_InBulk.png)
 
 ## 5. Technologies Used
 
