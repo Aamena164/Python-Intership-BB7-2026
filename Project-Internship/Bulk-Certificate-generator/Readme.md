@@ -62,13 +62,13 @@ Shows the preview of the generated certificate before bulk generation.
 
 Shows the Excel student data selection screen.
 
-![Select Excel Data](Screenshots\Excel_Data.png)
+![Excel Data](Screenshots\Excel_Data.png)
 
 ### 4. Issue Date and Certificate Generation
 
 Shows the issue date and certificate generation interface.
 
-![Issue Date and Generate Certificates](Screenshots\Issue_Date_Generate_InBulk.png)
+![Issue Date  Generate In Bulk](Screenshots\Issue_Date_Generate_InBulk.png)
 
 ## 5. Technologies Used
 
